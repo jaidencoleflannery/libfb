@@ -11,16 +11,19 @@ int main(void) {
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Texture *texture;
+    SDL_Event event;
+
+    SDL_Init(SDL_INIT_VIDEO);
 
     window = SDL_CreateWindow(
-        "Framebuffer", 
-        WIDTH, 
-        HEIGHT, 
+        "Framebuffer",
+        WIDTH,
+        HEIGHT,
         0
     );
 
     renderer = SDL_CreateRenderer(
-        window, 
+        window,
         NULL
     );
 
@@ -32,8 +35,21 @@ int main(void) {
         HEIGHT
     );
 
-    // initialize library.
-    SDL_Init(SDL_INIT_VIDEO);
+    bool running = true;
+    while(running) {
+      while(SDL_PollEvent(&event))
+        if(event.type == SDL_EVENT_QUIT)
+          running = false;
+
+      SDL_RenderClear(renderer);
+      SDL_RenderPresent(renderer);
+    }
+
+    SDL_DestroyTexture(texture);
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+
+    SDL_Quit();
 
     return EXIT_SUCCESS;
 }
